@@ -19,6 +19,7 @@ public:
         int Choice[2] = {-1,1};
         speed_x *= Choice[GetRandomValue(0,1)];
         speed_y *= Choice[GetRandomValue(0,1)];
+
     }
     void Update(){
         x += speed_x;
@@ -56,10 +57,10 @@ public:
     }
 
     void Update(){
-        if(IsKeyDown(KEY_W) && y > 0){
+        if(IsKeyDown(KEY_UP) && y > 0){
             y -= speed;
         }
-        if(IsKeyDown(KEY_S) && y + height <GetScreenHeight()){
+        if(IsKeyDown(KEY_DOWN) && y + height <GetScreenHeight()){
             y += speed; 
         }
     }
@@ -85,9 +86,10 @@ int main () {
     const int Window_width = 1280;
     const int Window_height = 800;
     const int Paddle_height = 150;
-    const float Diffculty = 5;//Higher Value Higher the Difficulty Level Value Should be greater than 1
+    const float Diffculty = 2;//Higher Value Higher the Difficulty Level Value Should be greater than 1
     SetTargetFPS(60);
     InitWindow(Window_width,Window_height, "Pong!");
+
     Ball ball;
     Paddle Player1(Paddle_height,25,10,GetScreenHeight()/2 - Paddle_height/2,6);
     AiPaddle Player2(Paddle_height,25,GetScreenWidth()-35,GetScreenHeight()/2 - Paddle_height/2,6,Diffculty);
@@ -119,8 +121,9 @@ int main () {
         DrawLine(Window_width/2,0,Window_width/2,Window_height,WHITE);
         DrawText(TextFormat("%i",Player_Score),Window_width/4-20,20,80,WHITE);
         DrawText(TextFormat("%i",AI_Score),3 * Window_width/4-20,20,80,WHITE);
+        //DrawText(TextFormat("%i",GetFPS()),0,0,25,YELLOW);
         EndDrawing();
-
+        
     }
     CloseWindow();
     return 0;
